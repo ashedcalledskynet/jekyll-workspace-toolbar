@@ -2,7 +2,7 @@
   "name": "jekyll-workspace-toolbar",
   "displayName": "Jekyll Workspace Toolbar",
   "description": "Preview published and scheduled Jekyll content with unified server controls and automatic browser opening.",
-  "version": "0.2.9",
+  "version": "0.3.0",
   "publisher": "local-workspace-tools",
   "license": "MIT",
   "engines": {
@@ -118,5 +118,13 @@
       }
     }
   },
-  "icon": "icon.png"
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ashedcalledskynet/jekyll-workspace-toolbar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ashedcalledskynet/jekyll-workspace-toolbar/issues"
+  },
+  "homepage": "https://github.com/ashedcalledskynet/jekyll-workspace-toolbar#readme"
 }

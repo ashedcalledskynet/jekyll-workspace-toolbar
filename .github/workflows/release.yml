@@ -1,0 +1,51 @@
+name: Build and release VSIX
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source and version
+        shell: bash
+        run: |
+          node --check extension.js
+          VERSION=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo "Tag does not match package.json version"
+            exit 1
+          fi
+      - name: Package extension
+        run: npx --yes @vscode/vsce@3.6.0 package --no-dependencies
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jekyll-workspace-toolbar-vsix
+          path: '*.vsix'
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: jekyll-workspace-toolbar-vsix
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" *.vsix --repo "$GITHUB_REPOSITORY" --verify-tag --title "Jekyll Workspace Toolbar $GITHUB_REF_NAME" --generate-notes
