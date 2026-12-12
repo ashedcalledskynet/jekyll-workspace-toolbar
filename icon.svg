@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<title>Jekyll Workspace Toolbar</title>
+<rect x="2" y="2" width="124" height="124" rx="24" fill="#061435"/>
+<defs><clipPath id="flask"><path d="M52 40H76V58L99 99Q105 111 91 111H37Q23 111 29 99L52 58Z"/></clipPath></defs>
+<g clip-path="url(#flask)"><path d="M22 81Q43 67 63 79T106 77V116H22Z" fill="#37df00"/><path d="M22 81Q43 67 63 79T106 77" fill="none" stroke="#9aff54" stroke-width="5"/><path d="M43 83L35 99" stroke="#d5ffac" stroke-width="5" stroke-linecap="round"/><circle cx="77" cy="94" r="5" fill="#b9ff58"/><circle cx="65" cy="103" r="3" fill="#b9ff58"/></g>
+<path d="M52 40H76V58L99 99Q105 111 91 111H37Q23 111 29 99L52 58Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<rect x="46" y="34" width="36" height="8" rx="4" fill="#061435" stroke="#fff" stroke-width="5"/>
+<g fill="#85ff00"><circle cx="70" cy="12" r="6"/><circle cx="55" cy="22" r="4"/><circle cx="69" cy="27" r="3"/></g></svg>

@@ -1,0 +1,122 @@
+{
+  "name": "jekyll-workspace-toolbar",
+  "displayName": "Jekyll Workspace Toolbar",
+  "description": "Preview published and scheduled Jekyll content with unified server controls and automatic browser opening.",
+  "version": "0.2.9",
+  "publisher": "local-workspace-tools",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "workspaceToolbarPrototype.unified0",
+        "title": "Start Jekyll",
+        "icon": "$(play)",
+        "enablement": "workspaceToolbarPrototype.state == idle || workspaceToolbarPrototype.state == future",
+        "category": "Jekyll Workspace Toolbar"
+      },
+      {
+        "command": "workspaceToolbarPrototype.unified1",
+        "title": "Start Jekyll Future",
+        "icon": "$(calendar)",
+        "enablement": "workspaceToolbarPrototype.state == idle || workspaceToolbarPrototype.state == normal",
+        "category": "Jekyll Workspace Toolbar"
+      },
+      {
+        "command": "workspaceToolbarPrototype.unified2",
+        "title": "Stop Jekyll",
+        "icon": "$(debug-stop)",
+        "enablement": "workspaceToolbarPrototype.state == normal || workspaceToolbarPrototype.state == future || workspaceToolbarPrototype.state == external",
+        "category": "Jekyll Workspace Toolbar"
+      },
+      {
+        "command": "workspaceToolbarPrototype.unified3",
+        "title": "Restart Jekyll",
+        "icon": "$(refresh)",
+        "enablement": "workspaceToolbarPrototype.state == normal || workspaceToolbarPrototype.state == future",
+        "category": "Jekyll Workspace Toolbar"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "workspaceToolbarPrototype.unified0",
+          "when": "workspaceToolbarPrototype.state == idle || workspaceToolbarPrototype.state == future",
+          "group": "navigation@100"
+        },
+        {
+          "command": "workspaceToolbarPrototype.unified1",
+          "when": "workspaceToolbarPrototype.state == idle || workspaceToolbarPrototype.state == normal",
+          "group": "navigation@101"
+        },
+        {
+          "command": "workspaceToolbarPrototype.unified2",
+          "when": "workspaceToolbarPrototype.state == normal || workspaceToolbarPrototype.state == future || workspaceToolbarPrototype.state == external",
+          "group": "navigation@102"
+        },
+        {
+          "command": "workspaceToolbarPrototype.unified3",
+          "when": "workspaceToolbarPrototype.state == normal || workspaceToolbarPrototype.state == future",
+          "group": "navigation@103"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "workspaceToolbarPrototype.unified0",
+          "when": "workspaceToolbarPrototype.state == idle || workspaceToolbarPrototype.state == future"
+        },
+        {
+          "command": "workspaceToolbarPrototype.unified1",
+          "when": "workspaceToolbarPrototype.state == idle || workspaceToolbarPrototype.state == normal"
+        },
+        {
+          "command": "workspaceToolbarPrototype.unified2",
+          "when": "workspaceToolbarPrototype.state == normal || workspaceToolbarPrototype.state == future || workspaceToolbarPrototype.state == external"
+        },
+        {
+          "command": "workspaceToolbarPrototype.unified3",
+          "when": "workspaceToolbarPrototype.state == normal || workspaceToolbarPrototype.state == future"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Jekyll Workspace Toolbar",
+      "properties": {
+        "workspaceToolbar.jekyllPort": {
+          "type": "integer",
+          "default": 4000,
+          "minimum": 1,
+          "maximum": 65535,
+          "scope": "window"
+        },
+        "workspaceToolbar.jekyllEnabled": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window",
+          "description": "Enable unified Jekyll toolbar in this workspace."
+        },
+        "workspaceToolbar.jekyllOpenBrowser": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Open the default browser after a Start or mode switch when Jekyll responds over HTTP. Restart does not open another tab."
+        }
+      }
+    }
+  },
+  "icon": "icon.png"
+}

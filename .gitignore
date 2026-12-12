@@ -1,0 +1,24 @@
+# Node.js dependencies
+node_modules/
+
+# Generated VS Code extension packages
+*.vsix
+
+# Build output
+dist/
+out/
+
+# Local VS Code workspace configuration
+/.vscode/
+
+# Logs
+*.log
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
